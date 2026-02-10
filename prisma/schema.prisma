@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Sale {
+  id         Int      @id @default(autoincrement())
+  agentName  String
+  amountSold Float
+  deals      Int
+  createdAt  DateTime @default(now())
+
+  @@index([agentName])
+}
